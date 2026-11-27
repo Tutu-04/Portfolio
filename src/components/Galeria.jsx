@@ -1,5 +1,6 @@
 import { usePortfolioStore } from '../store/usePortfolioStore.js'
 import { textos } from '../data/textos.js'
+import { ruta } from '../utils/rutas.js'
 import './Galeria.css'
 
 function Galeria({ medios, actual, onCambiar }) {
@@ -16,8 +17,8 @@ function Galeria({ medios, actual, onCambiar }) {
           <video
             key={medio.src}
             className="galeria-medio galeria-video"
-            src={medio.src}
-            poster={medio.poster}
+            src={ruta(medio.src)}
+            poster={ruta(medio.poster)}
             aria-label={descripcion}
             controls
             preload="none"
@@ -29,9 +30,9 @@ function Galeria({ medios, actual, onCambiar }) {
             type="button"
             className="galeria-ampliar"
             aria-label={`${t.ampliar}: ${descripcion}`}
-            onClick={() => ampliarImagen({ src: medio.src, alt: descripcion })}
+            onClick={() => ampliarImagen({ src: ruta(medio.src), alt: descripcion })}
           >
-            <img className="galeria-medio" src={medio.src} alt={descripcion} />
+            <img className="galeria-medio" src={ruta(medio.src)} alt={descripcion} />
             <span className="galeria-lupa" aria-hidden="true">
               {t.ampliar}
             </span>
@@ -54,7 +55,7 @@ function Galeria({ medios, actual, onCambiar }) {
               aria-pressed={indice === actual}
               onClick={() => onCambiar(indice)}
             >
-              <img src={item.miniatura} alt="" loading="lazy" />
+              <img src={ruta(item.miniatura)} alt="" loading="lazy" />
               {item.tipo === 'video' && <span className="galeria-play" aria-hidden="true" />}
             </button>
           </li>

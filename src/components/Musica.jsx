@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { usePortfolioStore } from '../store/usePortfolioStore.js'
+import { ruta } from '../utils/rutas.js'
 
 function Musica() {
   const audio = useRef(null)
@@ -30,7 +31,7 @@ function Musica() {
     return () => document.removeEventListener('visibilitychange', alCambiarVisibilidad)
   }, [iniciado])
 
-  return <audio ref={audio} src="/audio/color-your-night.mp3" loop preload="auto" />
+  return <audio ref={audio} src={ruta('/audio/color-your-night.mp3')} loop preload="auto" />
 }
 
 export default Musica

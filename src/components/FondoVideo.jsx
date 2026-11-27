@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { usePortfolioStore } from '../store/usePortfolioStore.js'
+import { ruta } from '../utils/rutas.js'
 import './FondoVideo.css'
 
 function FondoVideo() {
@@ -20,8 +21,8 @@ function FondoVideo() {
       <video
         ref={videoMenu}
         className={fondo === 'menu' ? 'visible' : ''}
-        src="/videos/menu.mp4"
-        poster="/videos/menu-poster.jpg"
+        src={ruta('/videos/menu.mp4')}
+        poster={ruta('/videos/menu-poster.jpg')}
         preload="auto"
         muted
         loop
@@ -30,8 +31,8 @@ function FondoVideo() {
       <video
         ref={videoSeccion}
         className={fondo === 'seccion' ? 'visible' : ''}
-        src="/videos/seccion.mp4"
-        poster="/videos/seccion-poster.jpg"
+        src={ruta('/videos/seccion.mp4')}
+        poster={ruta('/videos/seccion-poster.jpg')}
         preload="auto"
         muted
         loop

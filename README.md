@@ -1,5 +1,7 @@
 # Portfolio · Gonzalo Lazarte
 
+**Live / En vivo:** https://tutu-04.github.io/Portfolio/
+
 [English](#english) · [Español](#español)
 
 ![Main menu](public/proyectos/portfolio/menu.webp)
@@ -37,7 +39,11 @@ npm install
 npm run dev
 ```
 
-Then open the address shown in the terminal (usually `http://localhost:5173`).
+Then open the address shown in the terminal (usually `http://localhost:5173/Portfolio/`).
+
+### Publishing
+
+Every push to `main` builds the site and publishes it on GitHub Pages automatically (`.github/workflows/publicar.yml`).
 
 ---
 
@@ -74,7 +80,11 @@ npm install
 npm run dev
 ```
 
-Después abrí la dirección que muestra la terminal (normalmente `http://localhost:5173`).
+Después abrí la dirección que muestra la terminal (normalmente `http://localhost:5173/Portfolio/`).
+
+### Publicación
+
+Cada `git push` a `main` compila el sitio y lo publica solo en GitHub Pages (`.github/workflows/publicar.yml`). Las rutas de los archivos de `public` se escriben como siempre (`/proyectos/...`) y `src/utils/rutas.js` les agrega la dirección `/Portfolio/`.
 
 ### Estructura
 
@@ -92,6 +102,7 @@ src/
 │   └── proyectos.js          → proyectos con sus videos y capturas
 ├── utils/
 │   ├── tiempo.js             → fase lunar y momento del día
+│   ├── rutas.js              → agrega /Portfolio/ a las rutas de videos, audio e imágenes
 │   └── teclado.js            → evita que las teclas del menú pisen a los controles
 ├── components/
 │   ├── PantallaInicio.jsx    → pantalla "Press any key"
