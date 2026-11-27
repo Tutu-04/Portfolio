@@ -1,0 +1,53 @@
+.visor {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1rem, 4vw, 3.5rem);
+  background: rgba(1, 5, 30, 0.93);
+  cursor: zoom-out;
+  animation: visor-entrar 0.2s ease;
+}
+
+.visor-contenido {
+  display: flex;
+  min-height: 100%;
+}
+
+.visor-contenido img {
+  display: block;
+  max-width: min(100%, 90rem);
+  height: auto;
+  margin: auto;
+  cursor: default;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.55);
+}
+
+.visor-cerrar {
+  position: fixed;
+  top: 1rem;
+  right: 1.4rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  color: var(--azul-noche);
+  background: var(--celeste);
+  clip-path: polygon(0.5rem 0, 100% 0, calc(100% - 0.5rem) 100%, 0 100%);
+}
+
+.visor-cerrar svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+@keyframes visor-entrar {
+  from {
+    opacity: 0;
+  }
+}

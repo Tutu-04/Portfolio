@@ -1,0 +1,122 @@
+.panel-control {
+  position: fixed;
+  top: clamp(1rem, 3vw, 2.4rem);
+  right: clamp(1rem, 3vw, 2.4rem);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 2.7rem;
+  padding: 0 1.2rem 0 1.4rem;
+  background: rgba(3, 11, 58, 0.88);
+  clip-path: polygon(0.8rem 0, 100% 0, calc(100% - 0.8rem) 100%, 0 100%);
+  backdrop-filter: blur(6px);
+  animation: panel-control-entrar 0.6s ease 0.3s backwards;
+}
+
+.panel-control-idiomas {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.panel-control-idioma {
+  padding: 0.1rem 0.6rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--texto-suave);
+  clip-path: polygon(0.3rem 0, 100% 0, calc(100% - 0.3rem) 100%, 0 100%);
+  transition: background 0.2s, color 0.2s;
+}
+
+.panel-control-idioma:hover {
+  color: var(--blanco);
+  background: rgba(70, 224, 255, 0.18);
+}
+
+.panel-control-idioma.activo {
+  color: var(--azul-noche);
+  background: var(--celeste);
+}
+
+.panel-control-separador {
+  width: 2px;
+  height: 1.4rem;
+  background: rgba(70, 224, 255, 0.4);
+  rotate: 16deg;
+}
+
+.panel-control-sonido {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--celeste);
+}
+
+.panel-control-sonido svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.panel-control-volumen {
+  appearance: none;
+  width: 5rem;
+  height: 0.4rem;
+  margin: 0;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--celeste) var(--relleno), rgba(255, 255, 255, 0.22) var(--relleno));
+}
+
+.panel-control-volumen::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.8rem;
+  height: 1.2rem;
+  border: 0;
+  background: var(--blanco);
+  clip-path: polygon(35% 0, 100% 0, 65% 100%, 0 100%);
+}
+
+.panel-control-volumen::-moz-range-thumb {
+  width: 0.7rem;
+  height: 1.2rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--blanco);
+}
+
+.panel-control-volumen:focus-visible {
+  outline-offset: 4px;
+}
+
+@keyframes panel-control-entrar {
+  from {
+    opacity: 0;
+    translate: 0 -1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .panel-control {
+    gap: 0.35rem;
+    height: 2.5rem;
+    padding: 0 0.9rem 0 1.1rem;
+  }
+
+  .panel-control-idioma {
+    padding: 0.1rem 0.45rem;
+  }
+
+  .panel-control-volumen {
+    width: 3.6rem;
+  }
+}

@@ -1,0 +1,83 @@
+.contacto-panel {
+  max-width: 46rem;
+}
+
+.contacto-intro {
+  margin-bottom: 1.4rem;
+  color: var(--texto-suave);
+}
+
+.contacto-lista {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contacto-item {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 1.2rem;
+  background: rgba(255, 255, 255, 0.06);
+  clip-path: polygon(0.8rem 0, 100% 0, calc(100% - 0.8rem) 100%, 0 100%);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.contacto-item:hover {
+  background: var(--celeste);
+  color: var(--azul-noche);
+}
+
+.contacto-tipo {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contacto-valor {
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contacto-valor:hover {
+  text-decoration: underline;
+}
+
+.contacto-copiar {
+  padding: 0.3rem 1rem;
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--azul-noche);
+  background: var(--blanco);
+  border: 0;
+  cursor: pointer;
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+}
+
+.contacto-item:hover .contacto-copiar {
+  color: var(--blanco);
+  background: var(--azul-noche);
+}
+
+@media (max-width: 600px) {
+  .contacto-item {
+    grid-template-columns: 1fr auto;
+    gap: 0.3rem 1rem;
+  }
+
+  .contacto-valor {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

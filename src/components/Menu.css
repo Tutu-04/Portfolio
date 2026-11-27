@@ -1,0 +1,38 @@
+.menu {
+  position: absolute;
+  top: 50%;
+  right: 6vw;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: clamp(1.1rem, 3.2vh, 2rem);
+  translate: 0 -58%;
+}
+
+.menu .menu-item {
+  margin-right: calc(var(--i) * 3.4vw);
+}
+
+.menu.saliendo .menu-item {
+  animation: menu-item-salir 0.3s cubic-bezier(0.6, 0, 0.9, 0.4) forwards;
+  animation-delay: calc(var(--i) * 0.04s);
+}
+
+@keyframes menu-item-salir {
+  to {
+    translate: 45vw 0;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .menu {
+    top: 54%;
+    right: 5vw;
+  }
+
+  .menu .menu-item {
+    margin-right: calc(var(--i) * 5vw);
+  }
+}

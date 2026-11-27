@@ -1,0 +1,211 @@
+.proyectos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8rem;
+  align-items: flex-start;
+  padding-bottom: 2rem;
+}
+
+.proyectos-lateral {
+  flex: 1 1 17rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.3rem 0 0 2rem;
+  rotate: -3deg;
+  transform-origin: left top;
+}
+
+.proyectos-elegir {
+  align-self: flex-start;
+  padding: 0.1em 0.7em 0.1em 0.9em;
+  background: var(--azul-noche);
+  clip-path: polygon(0.4em 0, 100% 0, calc(100% - 0.4em) 100%, 0 100%);
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+.proyectos-lista {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proyecto-fila {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.6rem 1.5rem 0.6rem 1.3rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--blanco);
+  animation: fila-entrar 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+}
+
+.proyectos-lista li:nth-child(2) .proyecto-fila {
+  animation-delay: 0.08s;
+}
+
+.proyectos-lista li:nth-child(3) .proyecto-fila {
+  animation-delay: 0.16s;
+}
+
+.proyecto-fila::before,
+.proyecto-fila::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0.9rem 0, 100% 0, calc(100% - 0.9rem) 100%, 0 100%);
+}
+
+.proyecto-fila::before {
+  z-index: -2;
+  background: var(--blanco);
+  translate: 0.45rem 0.4rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.proyecto-fila::after {
+  z-index: -1;
+  background: rgba(3, 11, 58, 0.88);
+  transition: background 0.2s;
+}
+
+.proyecto-fila:hover::after {
+  background: var(--azul-profundo);
+}
+
+.proyecto-fila.activa {
+  color: var(--azul-noche);
+}
+
+.proyecto-fila.activa::before {
+  opacity: 1;
+}
+
+.proyecto-fila.activa::after {
+  background: var(--celeste);
+}
+
+.proyecto-fila-cursor {
+  position: absolute;
+  left: -1.7rem;
+  top: 50%;
+  width: 1rem;
+  height: 1.25rem;
+  margin-top: -0.62rem;
+  background: var(--rosa);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  opacity: 0;
+}
+
+.proyecto-fila.activa .proyecto-fila-cursor {
+  opacity: 1;
+  animation: fila-cursor 0.7s ease-in-out infinite alternate;
+}
+
+.proyecto-fila-numero {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 2.3rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--celeste);
+}
+
+.proyecto-fila.activa .proyecto-fila-numero {
+  color: var(--azul-noche);
+  -webkit-text-stroke: 0;
+}
+
+.proyecto-fila-textos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.proyecto-fila-tipo {
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+.proyecto-fila.activa .proyecto-fila-tipo {
+  color: var(--azul-noche);
+}
+
+.proyecto-fila-nombre {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.45rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.proyectos-ayuda {
+  align-self: flex-start;
+  padding: 0.4rem 1rem 0.4rem 1.2rem;
+  background: rgba(3, 11, 58, 0.88);
+  clip-path: polygon(0.6rem 0, 100% 0, calc(100% - 0.6rem) 100%, 0 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 1rem;
+  margin-top: 0.4rem;
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.proyectos-ayuda-grupo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+@keyframes fila-entrar {
+  from {
+    opacity: 0;
+    translate: 3rem 0;
+  }
+}
+
+@keyframes fila-cursor {
+  to {
+    translate: -0.3rem 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .proyectos-lateral {
+    rotate: none;
+    padding-left: 1.7rem;
+  }
+}
+
+@media (hover: none) {
+  .proyectos-ayuda {
+    display: none;
+  }
+}

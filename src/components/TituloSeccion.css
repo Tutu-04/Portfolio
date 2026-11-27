@@ -1,0 +1,46 @@
+.titulo-seccion {
+  margin-bottom: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.titulo-seccion-etiqueta {
+  display: table;
+  margin-bottom: 0.2rem;
+  padding: 0.05em 0.5em 0.05em 0.7em;
+  background: var(--azul-noche);
+  clip-path: polygon(0.4em 0, 100% 0, calc(100% - 0.4em) 100%, 0 100%);
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+.titulo-seccion-texto {
+  display: inline-block;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(3rem, 7vw, 5.6rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  rotate: -3deg;
+  transform-origin: left center;
+  text-shadow:
+    -2px -2px 0 var(--azul-noche),
+    2px -2px 0 var(--azul-noche),
+    -2px 2px 0 var(--azul-noche),
+    2px 2px 0 var(--azul-noche),
+    0.06em 0.06em 0 var(--azul);
+}
+
+.titulo-seccion-texto::after {
+  content: '';
+  display: block;
+  width: 2.2em;
+  height: 0.12em;
+  margin-top: 0.12em;
+  background: var(--celeste);
+  clip-path: polygon(0.15em 0, 100% 0, calc(100% - 0.15em) 100%, 0 100%);
+}

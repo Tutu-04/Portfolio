@@ -1,0 +1,130 @@
+.proyecto-detalle {
+  flex: 999 1 26rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: detalle-entrar 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.proyecto-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+.etiqueta {
+  padding: 0.1em 0.7em;
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blanco);
+  background: rgba(255, 255, 255, 0.14);
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+}
+
+.etiqueta-rosa {
+  background: var(--rosa);
+}
+
+.etiqueta-celeste {
+  color: var(--azul-noche);
+  background: var(--celeste);
+}
+
+.proyecto-titulo {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.proyecto-texto {
+  color: var(--texto-suave);
+}
+
+.proyecto-detalle .panel-titulo {
+  margin-bottom: 0.5rem;
+}
+
+.proyecto-destacado {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proyecto-destacado li {
+  position: relative;
+  padding-left: 1.3rem;
+  line-height: 1.45;
+}
+
+.proyecto-destacado li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 0.55rem;
+  height: 0.65rem;
+  background: var(--rosa);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.proyecto-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.3rem;
+}
+
+.proyecto-boton,
+.proyecto-privado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  padding: 0 1.8rem 0 1.4rem;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  clip-path: polygon(0.65rem 0, 100% 0, calc(100% - 0.65rem) 100%, 0 100%);
+}
+
+.proyecto-boton {
+  color: var(--azul-noche);
+  background: var(--blanco);
+  transition: background 0.2s;
+}
+
+.proyecto-boton:hover {
+  background: var(--celeste);
+}
+
+.proyecto-privado {
+  color: var(--texto-suave);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.proyecto-boton svg,
+.proyecto-privado svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+@keyframes detalle-entrar {
+  from {
+    opacity: 0;
+    translate: 1.5rem 0;
+  }
+}

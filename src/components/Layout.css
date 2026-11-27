@@ -1,0 +1,136 @@
+.layout {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 3vw, 2.4rem);
+  background: linear-gradient(
+    90deg,
+    rgba(3, 11, 58, 0) 0%,
+    rgba(3, 11, 58, 0.2) 30%,
+    rgba(3, 11, 58, 0.72) 55%,
+    rgba(3, 11, 58, 0.88) 100%
+  );
+}
+
+.layout-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  min-height: 2.7rem;
+  padding-right: 17.5rem;
+}
+
+.layout-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.4rem 0.5rem 1rem;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--azul-noche);
+  border: 0;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.8rem) 100%, 0 100%);
+  transition: background 0.2s, color 0.2s;
+}
+
+.layout-volver:hover {
+  background: var(--blanco);
+  color: var(--azul-noche);
+}
+
+.layout-pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.pestana {
+  padding: 0.45rem 1.3rem;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--texto-suave);
+  background: rgba(3, 11, 58, 0.7);
+  clip-path: polygon(0.8rem 0, 100% 0, calc(100% - 0.8rem) 100%, 0 100%);
+  transition: background 0.2s, color 0.2s;
+}
+
+.pestana:hover {
+  color: var(--blanco);
+  background: var(--azul);
+}
+
+.pestana.activa {
+  color: var(--azul-noche);
+  background: var(--celeste);
+}
+
+.layout-contenido {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: clamp(1.5rem, 4vh, 3rem);
+}
+
+.pagina {
+  width: min(100%, 60rem, 64vw);
+  animation: pagina-entrar 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s backwards;
+}
+
+.pagina-ancha {
+  width: min(100%, 74rem, 74vw);
+}
+
+@keyframes pagina-entrar {
+  from {
+    opacity: 0;
+    translate: 3rem 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    background: rgba(3, 11, 58, 0.66);
+  }
+
+  .pagina,
+  .pagina-ancha {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .layout-barra {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-right: 0;
+  }
+
+  .pestana {
+    padding: 0.4rem 0.9rem;
+    font-size: 1rem;
+  }
+}
+
+@media (hover: none) {
+  .layout-volver kbd {
+    display: none;
+  }
+}

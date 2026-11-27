@@ -1,0 +1,39 @@
+.fondo-video {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 70% 30%, var(--azul) 0%, var(--azul-profundo) 45%, var(--azul-noche) 100%);
+}
+
+.fondo-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s ease, filter 1.2s ease;
+}
+
+.fondo-video video.visible {
+  opacity: 1;
+}
+
+.fondo-video::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 15%, rgba(77, 255, 143, 0.14), rgba(0, 24, 12, 0.5));
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+
+.fondo-video.hora-oscura video {
+  filter: hue-rotate(-115deg) saturate(1.3) brightness(0.75);
+}
+
+.fondo-video.hora-oscura::after {
+  opacity: 1;
+}

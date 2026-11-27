@@ -1,0 +1,191 @@
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/barlow-condensed-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/barlow-condensed-latin-700-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./assets/fonts/barlow-condensed-latin-800-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url('./assets/fonts/barlow-condensed-latin-900-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/barlow-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/barlow-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/barlow-latin-600-normal.woff2') format('woff2');
+}
+
+:root {
+  --azul-noche: #030b3a;
+  --azul-profundo: #071a8c;
+  --azul: #1238d6;
+  --celeste: #46e0ff;
+  --celeste-claro: #b8f6ff;
+  --blanco: #f4fbff;
+  --rosa: #ff3d7f;
+  --texto-suave: rgba(214, 234, 255, 0.82);
+
+  --fuente-titulos: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --fuente-texto: 'Barlow', system-ui, sans-serif;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--azul-noche);
+  color: var(--blanco);
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--celeste);
+  color: var(--azul-noche);
+}
+
+:focus-visible {
+  outline: 3px solid var(--rosa);
+  outline-offset: -3px;
+}
+
+p a:focus-visible {
+  outline-offset: 2px;
+}
+
+.panel {
+  position: relative;
+  background: rgba(3, 11, 58, 0.8);
+  border-left: 4px solid var(--celeste);
+  padding: clamp(1.1rem, 2.4vw, 1.8rem);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.4rem), calc(100% - 1.4rem) 100%, 0 100%);
+  backdrop-filter: blur(6px);
+}
+
+.panel-titulo {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--celeste);
+  margin-bottom: 0.8rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.2em 0.75em;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--celeste-claro);
+  background: rgba(70, 224, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(70, 224, 255, 0.4);
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+.lista-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.7em;
+  padding: 0.05em 0.4em;
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: 0.85em;
+  text-align: center;
+  color: var(--azul-noche);
+  background: var(--blanco);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 var(--celeste);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--celeste) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

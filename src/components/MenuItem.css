@@ -1,0 +1,117 @@
+.menu-item {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  padding: 0 0.3em;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: right;
+  color: var(--blanco);
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(2.5rem, 5.4vw, 5.6rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-shadow:
+    -1px -1px 0 var(--azul-noche),
+    1px -1px 0 var(--azul-noche),
+    -1px 1px 0 var(--azul-noche),
+    1px 1px 0 var(--azul-noche),
+    0.045em 0.045em 0 var(--azul-noche);
+  rotate: -6deg;
+  transition: scale 0.2s ease, color 0.15s ease;
+  animation: menu-item-entrar 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+  animation-delay: calc(0.15s + var(--i) * 0.08s);
+}
+
+.menu-item-etiqueta {
+  display: block;
+  padding-right: 0.4em;
+  font-size: max(0.2em, 10px);
+  font-weight: 700;
+  letter-spacing: 0.38em;
+  color: var(--celeste);
+  text-shadow: 0 1px 0 var(--azul-noche);
+}
+
+.menu-item-texto {
+  position: relative;
+  display: block;
+  padding: 0.04em 0.15em 0;
+}
+
+.menu-item-texto::before,
+.menu-item-texto::after {
+  content: '';
+  position: absolute;
+  inset: 0.1em -0.25em 0 -0.15em;
+  clip-path: polygon(0.35em 0, 100% 0, calc(100% - 0.35em) 100%, 0 100%);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.menu-item-texto::before {
+  z-index: -2;
+  background: var(--blanco);
+  translate: 0.16em 0.12em;
+}
+
+.menu-item-texto::after {
+  z-index: -1;
+  background: var(--celeste);
+}
+
+.menu-item::after {
+  content: '';
+  position: absolute;
+  left: -0.45em;
+  bottom: 0.2em;
+  width: 0.38em;
+  height: 0.48em;
+  background: var(--rosa);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  opacity: 0;
+  translate: -0.3em 0;
+  transition: opacity 0.15s, translate 0.2s;
+}
+
+.menu-item.activa {
+  z-index: 1;
+  color: var(--azul-noche);
+  text-shadow: none;
+  scale: 1.1;
+}
+
+.menu-item.activa .menu-item-texto::before,
+.menu-item.activa .menu-item-texto::after {
+  transform: scaleX(1);
+}
+
+.menu-item.activa::after {
+  opacity: 1;
+  translate: 0 0;
+  animation: cursor-latido 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes menu-item-entrar {
+  from {
+    translate: 40vw 0;
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@keyframes cursor-latido {
+  to {
+    translate: -0.15em 0;
+  }
+}
